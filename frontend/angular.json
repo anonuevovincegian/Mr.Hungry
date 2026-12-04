@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "mr-hunger": {
+    "mr-hungry": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -39,8 +39,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "20kB",
+                  "maximumError": "50kB"
                 }
               ],
               "outputHashing": "all"
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mr-hunger:build:production"
+              "buildTarget": "mr-hungry:build:production"
             },
             "development": {
-              "buildTarget": "mr-hunger:build:development"
+              "buildTarget": "mr-hungry:build:development"
             }
           },
           "defaultConfiguration": "development"

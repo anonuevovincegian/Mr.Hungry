@@ -1,1 +1,104 @@
-<p>login works!</p>
+﻿<div class="page">
+  <!-- ================= LOGO / BRAND ================= -->
+  <header class="brand">
+    <img class="logo-img" src="/logo.png" alt="Mr. Hungry logo" />
+
+    <p>Mr.Hungry</p>
+  </header>
+
+  <main class="split">
+    <!-- ================= LEFT: PHOTO ================= -->
+    <section class="left">
+      <span class="watermark">MR HUNGRY</span>
+
+      <h1>Satisfy<br />Every<br />Craving</h1>
+    </section>
+
+    <!-- ================= RIGHT: LOGIN CARD ================= -->
+    <section class="right">
+      <div class="card">
+        <!-- tabs -->
+        <div class="tabs">
+          <button
+            type="button"
+            class="tab"
+            [class.active]="mode() === 'register'"
+            (click)="setMode('register')"
+          >
+            Register
+          </button>
+          <button
+            type="button"
+            class="tab"
+            [class.active]="mode() === 'login'"
+            (click)="setMode('login')"
+          >
+            Login
+          </button>
+        </div>
+
+        <!-- form -->
+        <form (submit)="submit($event)">
+          @if (mode() === 'register') {
+            <label for="name">Name</label>
+            <input id="name" type="text" class="field" [value]="name()" (input)="onName($event)" />
+          }
+
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="field"
+            [value]="email()"
+            (input)="onEmail($event)"
+          />
+
+          <label for="password">Password</label>
+          <app-password-field
+            inputId="password"
+            [(value)]="password"
+            [autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'"
+          />
+          @if (mode() === 'register') {
+            <p class="hint">At least 8 characters, with letters and numbers.</p>
+          }
+
+          <div class="row">
+            <label class="remember">
+              <input type="checkbox" [checked]="remember()" (change)="onRemember($event)" />
+              <span>Remember Me</span>
+            </label>
+          </div>
+
+          @if (error()) {
+            <p class="error">{{ error() }}</p>
+          }
+
+          <button type="submit" class="main-btn" [disabled]="busy()">
+            {{ busy() ? 'Please wait...' : mode() === 'register' ? 'Register' : 'Login' }}
+          </button>
+        </form>
+
+        <p class="or">Or</p>
+
+        <button type="button" class="guest-btn" (click)="continueAsGuest()">
+          Continue as guest
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>
+      Facebook:
+      <a
+        href="https://www.facebook.com/people/MR-HUNGRY-KITCHEN/61570721825309/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Mr Hungry</a
+      >
+    </p>
+    <p>2nd Floor Alvela Street, Brgy. Kanluran, Calauan, Philippines, 4012</p>
+  </footer>
+</div>
